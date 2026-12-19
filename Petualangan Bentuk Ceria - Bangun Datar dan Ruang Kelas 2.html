@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Petualangan Bentuk Ceria</title>
+<meta name="claude:search" content="Media belajar matematika interaktif untuk murid kelas 2 SD tentang bangun datar dan bangun ruang. Murid membaca materi, bermain mengelompokkan bentuk, lalu mengerjakan kuis 20 soal pilihan ganda dan mencocokkan dengan umpan balik semangat. Tampilan ceria berwarna pink dan biru.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pk:#ff6fa8;--pkd:#d9317a;--pkl:#ffe3ef;--bl:#4da3ff;--bld:#1b66c9;--bll:#dcefff;--ink:#2a2a5c;--ye:#ffd23f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+html,body{margin:0}
+body{font-family:"Baloo 2","Comic Sans MS","Trebuchet MS",sans-serif;font-weight:500;color:var(--ink);background:linear-gradient(160deg,#ffe3ef 0%,#fff6fb 45%,#dcefff 100%);min-height:100vh;font-size:20px;line-height:1.35}
+.wrap{max-width:760px;margin:0 auto;padding:14px 16px 90px}
+h1,h2,h3{margin:.2em 0;font-weight:800;line-height:1.15}
+h1{font-size:2.5rem;color:var(--pkd)}h2{font-size:1.8rem;color:var(--bld)}h3{font-size:1.25rem}
+.card{background:#fff;border-radius:28px;border:4px solid var(--pk);padding:20px;box-shadow:0 8px 0 var(--pkl);margin:12px 0}
+.card.b{border-color:var(--bl);box-shadow:0 8px 0 var(--bll)}
+.scr{display:none}.scr.on{display:block;animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bob{animation:bob 2s ease-in-out infinite}
+.center{text-align:center}
+.floaters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.floaters svg{animation:bob 2.4s ease-in-out infinite}
+.floaters svg:nth-child(2n){animation-delay:.4s}.floaters svg:nth-child(3n){animation-delay:.8s}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:999px;padding:10px 24px;color:#fff;background:var(--pk);box-shadow:0 5px 0 var(--pkd);transition:transform .1s}
+button:hover{transform:translateY(-2px)}button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--pkd)}
+button.bl{background:var(--bl);box-shadow:0 5px 0 var(--bld)}
+button:focus-visible{outline:4px solid var(--ye);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+.big{font-size:1.4rem;padding:14px 34px}
+.nav{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(255,255,255,.92);border-top:4px solid var(--bl)}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--bll)}.dots i.on{background:var(--pk);transform:scale(1.3)}
+ul.t{list-style:none;padding:0;margin:0}ul.t li{background:var(--bll);border-radius:20px;padding:10px 16px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.shp{background:#fff;border:4px solid var(--bl);border-radius:24px;padding:10px;text-align:center;cursor:pointer;font:inherit;color:var(--ink);box-shadow:0 5px 0 var(--bll)}
+.shp.p{border-color:var(--pk);box-shadow:0 5px 0 var(--pkl)}
+.shp:hover{transform:scale(1.05) rotate(-2deg)}
+.info{min-height:110px;background:var(--pkl);border-radius:22px;padding:14px 18px;margin-top:12px}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{background:#fff;color:var(--ink);border:4px solid var(--bl);box-shadow:0 5px 0 var(--bll);border-radius:20px;text-align:left;font-size:1.15rem}
+.opt.no{background:#ffe9d6;border-color:#ff9a3c;animation:shake .4s;box-shadow:none}
+.opt.ok{background:#d7f8df;border-color:#2fb85a;box-shadow:none}
+.fb{min-height:64px;margin-top:12px;border-radius:20px;padding:10px 16px;font-weight:700;font-size:1.2rem;display:none}
+.fb.show{display:block;animation:pop .35s}.fb.g{background:#d7f8df;color:#16742f}.fb.w{background:#fff1d1;color:#9a5a00}
+.bar{height:16px;background:var(--bll);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pk),var(--bl));transition:width .4s}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.mt .col{display:grid;gap:10px;align-content:start}
+.mi{background:#fff;border:4px solid var(--pk);border-radius:20px;padding:6px;display:flex;justify-content:center;align-items:center;min-height:84px;font-size:3rem;color:var(--ink);box-shadow:0 5px 0 var(--pkl)}
+.mi.sel{background:var(--ye);transform:scale(1.06)}.mi.done,.opt.done{background:#d7f8df;border-color:#2fb85a;box-shadow:none;pointer-events:none}
+.mi.no{animation:shake .4s}
+.stars{font-size:2.4rem}
+.emo{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.emo button{font-size:1.1rem;background:var(--bl);box-shadow:0 5px 0 var(--bld)}
+.conf{position:fixed;top:-20px;font-size:26px;pointer-events:none;animation:fall 1.8s linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.2}}
+@media(max-width:480px){body{font-size:18px}h1{font-size:2rem}.mt{gap:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="nav"><button class="bl" id="back">Kembali</button><div class="dots" id="dots"></div><button id="next">Lanjut</button></div>
+<script>
+var PK="#ff6fa8",PKD="#d9317a",BL="#4da3ff",BLD="#1b66c9",YE="#ffd23f";
+var N={persegi:"Persegi",pp:"Persegi Panjang",segitiga:"Segitiga",lingkaran:"Lingkaran",kubus:"Kubus",balok:"Balok",bola:"Bola",tabung:"Tabung",kerucut:"Kerucut"};
+var DATAR=["persegi","pp","segitiga","lingkaran"],RUANG=["kubus","balok","bola","tabung","kerucut"];
+function svg(n,s){s=s||90;var b="";
+if(n=="persegi")b='<rect x="20" y="20" width="60" height="60" rx="5" fill="'+PK+'"/>';
+if(n=="pp")b='<rect x="6" y="28" width="88" height="44" rx="5" fill="'+BL+'"/>';
+if(n=="segitiga")b='<polygon points="50,14 92,84 8,84" fill="'+YE+'"/>';
+if(n=="lingkaran")b='<circle cx="50" cy="50" r="38" fill="'+BL+'"/>';
+if(n=="kubus")b='<polygon points="14,34 34,16 84,16 64,34" fill="#ffb3d1"/><polygon points="64,34 84,16 84,66 64,84" fill="'+PKD+'"/><rect x="14" y="34" width="50" height="50" fill="'+PK+'"/>';
+if(n=="balok")b='<polygon points="8,42 28,22 90,22 70,42" fill="#9fd0ff"/><polygon points="70,42 90,22 90,62 70,82" fill="'+BLD+'"/><rect x="8" y="42" width="62" height="40" fill="'+BL+'"/>';
+if(n=="bola")b='<defs><radialGradient id="rg" cx="35%" cy="30%"><stop offset="0" stop-color="#ffd0e3"/><stop offset="1" stop-color="'+PKD+'"/></radialGradient></defs><circle cx="50" cy="50" r="38" fill="url(#rg)"/>';
+if(n=="tabung")b='<rect x="22" y="26" width="56" height="48" fill="'+BL+'"/><ellipse cx="50" cy="74" rx="28" ry="10" fill="'+BL+'"/><ellipse cx="50" cy="26" rx="28" ry="10" fill="#9fd0ff"/>';
+if(n=="kerucut")b='<polygon points="50,10 82,78 18,78" fill="'+PK+'"/><ellipse cx="50" cy="78" rx="32" ry="10" fill="'+PKD+'"/>';
+return '<svg viewBox="0 0 100 100" width="'+s+'" height="'+s+'" role="img" aria-label="'+N[n]+'">'+b+'</svg>'}
+var INFO={persegi:["Persegi punya 4 sisi yang sama panjang dan 4 sudut. Contoh: 🍞 roti tawar.","datar"],pp:["Persegi panjang punya 4 sisi. Sisi yang berhadapan sama panjang. Contoh: 🚪 pintu.","datar"],segitiga:["Segitiga punya 3 sisi dan 3 sudut. Contoh: 🍕 sepotong pizza.","datar"],lingkaran:["Lingkaran bulat dan tidak punya sudut. Contoh: 🕐 jam dinding.","datar"],kubus:["Kubus punya 6 sisi persegi yang sama besar. Contoh: 🎲 dadu.","ruang"],balok:["Balok punya 6 sisi berbentuk persegi panjang. Contoh: 📦 kotak kardus.","ruang"],bola:["Bola bulat sempurna dan bisa menggelinding. Contoh: ⚽ bola sepak.","ruang"],tabung:["Tabung punya 2 sisi alas bulat dan 1 sisi lengkung. Contoh: 🥫 kaleng susu.","ruang"],kerucut:["Kerucut runcing di atas dan alasnya bulat. Contoh: 🍦 es krim cone.","ruang"]};
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var PUJI=["Hebat sekali! 🎉","Pintar banget! ⭐","Luar biasa, kamu keren! 🌟","Yeay, benar! Kamu juara! 🏆","Wah, jawabanmu tepat! 👏"];
+var SEMANGAT=["Tidak apa-apa, ayo coba lagi! 💪","Jangan menyerah ya, kamu pasti bisa! 🌈","Hampir benar! Semangat, coba lagi! ✨","Salah itu bagian dari belajar. Ayo coba lagi! 🌻"];
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function confetti(){var e=["🎉","⭐","💖","💙","✨"];for(var i=0;i<14;i++){var c=document.createElement("div");c.className="conf";c.textContent=pick(e);c.style.left=Math.random()*95+"vw";c.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(c);setTimeout(function(x){x.remove()},2400,c)}}
+
+/* Soal: t=mc (q, svg/emoji, o=opsi, a=jawaban) | t=m (pasangan) */
+var Q=[
+{t:"mc",q:"Ini bangun apa?",v:"persegi",o:["persegi","lingkaran","segitiga"],a:"persegi"},
+{t:"mc",q:"Ini bangun apa?",v:"lingkaran",o:["lingkaran","pp","persegi"],a:"lingkaran"},
+{t:"mc",q:"Ini bangun apa?",v:"segitiga",o:["segitiga","persegi","lingkaran"],a:"segitiga"},
+{t:"mc",q:"Ini bangun apa?",v:"pp",o:["persegi","pp","segitiga"],a:"pp"},
+{t:"m",q:"Pasangkan gambar dengan namanya!",p:[["persegi","persegi"],["segitiga","segitiga"],["lingkaran","lingkaran"]]},
+{t:"mc",q:"Bangun datar manakah yang punya 3 sisi?",v:"🔺",o:["segitiga","persegi","lingkaran"],a:"segitiga"},
+{t:"mc",q:"Bangun datar manakah yang tidak punya sudut?",v:"🤔",o:["persegi","lingkaran","pp"],a:"lingkaran"},
+{t:"mc",q:"Ini bangun ruang apa?",v:"kubus",o:["kubus","balok","bola"],a:"kubus"},
+{t:"mc",q:"Ini bangun ruang apa?",v:"bola",o:["bola","tabung","kerucut"],a:"bola"},
+{t:"m",q:"Pasangkan benda dengan bentuknya!",p:[["🎲","kubus"],["⚽","bola"],["🥫","tabung"]]},
+{t:"mc",q:"Ini bangun ruang apa?",v:"tabung",o:["tabung","kubus","kerucut"],a:"tabung"},
+{t:"mc",q:"Ini bangun ruang apa?",v:"kerucut",o:["kerucut","bola","balok"],a:"kerucut"},
+{t:"mc",q:"Ini bangun ruang apa?",v:"balok",o:["balok","kubus","tabung"],a:"balok"},
+{t:"mc",q:"Dadu berbentuk apa?",v:"🎲",o:["kubus","bola","segitiga"],a:"kubus"},
+{t:"m",q:"Pasangkan gambar dengan namanya!",p:[["kerucut","kerucut"],["balok","balok"],["tabung","tabung"]]},
+{t:"mc",q:"Bola basket berbentuk apa?",v:"🏀",o:["tabung","bola","kubus"],a:"bola"},
+{t:"mc",q:"Topi ulang tahun berbentuk apa?",v:"🎉",o:["kerucut","balok","lingkaran"],a:"kerucut"},
+{t:"mc",q:"Mana yang termasuk bangun ruang?",v:"🧊",o:["persegi","kubus","lingkaran"],a:"kubus"},
+{t:"mc",q:"Mana yang termasuk bangun datar?",v:"✏️",o:["bola","tabung","segitiga"],a:"segitiga"},
+{t:"m",q:"Pasangkan benda dengan bentuk datarnya!",p:[["🕐","lingkaran"],["🍕","segitiga"],["🚪","pp"]]}
+];
+function vis(v){return N[v]?svg(v,110):'<span style="font-size:4rem">'+v+'</span>'}
+function lbl(k){return N[k]||k}
+
+var S=["buka","tujuan","materi","aktif","kuis","akhir"],cur=0,qi=0,score=0,qdone=false;
+var app=document.getElementById("app");
+function build(){
+var fl=DATAR.concat(RUANG).map(function(n){return svg(n,56)}).join("");
+var h='';
+h+='<section class="scr" id="s0"><div class="card center"><div class="bob" style="font-size:4rem">🦄</div><h1>Petualangan Bentuk Ceria</h1><h3 style="color:var(--bld)">Matematika Kelas 2 · Bangun Datar dan Bangun Ruang</h3><div class="floaters">'+fl+'</div><p>Halo, teman-teman hebat! Ayo kita kenalan dengan bentuk-bentuk di sekitar kita.</p><p><b>Nama kamu:</b> <input id="nm" maxlength="20" placeholder="Tulis namamu di sini" style="font:inherit;padding:8px 14px;border-radius:16px;border:3px solid var(--bl);width:min(100%,280px)"></p><button class="big" onclick="go(1)">Mulai Belajar!</button></div></section>';
+h+='<section class="scr" id="s1"><div class="card b"><h2>🎯 Tujuan Belajar</h2><p id="hi">Hari ini kamu akan:</p><ul class="t"><li>👀 Mengenal bentuk <b>bangun datar</b>: persegi, persegi panjang, segitiga, dan lingkaran.</li><li>🧊 Mengenal bentuk <b>bangun ruang</b>: kubus, balok, bola, tabung, dan kerucut.</li><li>🔎 Menemukan bentuk-bentuk itu pada benda di sekitarmu.</li></ul></div></section>';
+h+='<section class="scr" id="s2"><div class="card"><h2>📘 Ayo Kenalan!</h2><p>Bangun <b style="color:var(--pkd)">datar</b> itu pipih seperti gambar di kertas. Bangun <b style="color:var(--bld)">ruang</b> itu bisa dipegang dan punya isi. Ketuk setiap bentuk!</p><h3>Bangun Datar</h3><div class="grid">'+DATAR.map(function(n){return '<button class="shp p" onclick="show(\''+n+'\')">'+svg(n,80)+'<br>'+N[n]+'</button>'}).join("")+'</div><h3 style="margin-top:14px">Bangun Ruang</h3><div class="grid">'+RUANG.map(function(n){return '<button class="shp" onclick="show(\''+n+'\')">'+svg(n,80)+'<br>'+N[n]+'</button>'}).join("")+'</div><div class="info" id="info" aria-live="polite">👆 Ketuk salah satu bentuk untuk melihat ciri-cirinya.</div></div></section>';
+h+='<section class="scr" id="s3"><div class="card b"><h2>🎮 Ayo Kelompokkan!</h2><p>Bentuk ini termasuk bangun datar atau bangun ruang?</p><div class="center" id="gm"></div></div></section>';
+h+='<section class="scr" id="s4"><div class="card"><div class="bar"><i id="pb"></i></div><p id="qn" style="margin:6px 0;color:var(--bld);font-weight:700"></p><div id="qa"></div></div></section>';
+h+='<section class="scr" id="s5"><div class="card center" id="end"></div></section>';
+app.innerHTML=h;
+document.getElementById("dots").innerHTML=S.map(function(){return "<i></i>"}).join("");
+}
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));
+S.forEach(function(_,k){document.getElementById("s"+k).classList.toggle("on",k==cur)});
+document.querySelectorAll(".dots i").forEach(function(d,k){d.classList.toggle("on",k==cur)});
+document.getElementById("back").style.visibility=cur==0?"hidden":"visible";
+var nx=document.getElementById("next");nx.style.visibility=(cur==0||cur==4||cur==5)?"hidden":"visible";nx.textContent=cur==3?"Ke Kuis":"Lanjut";
+if(cur==1){var n=document.getElementById("nm").value.trim();document.getElementById("hi").textContent=(n?"Hai "+n+"! ":"")+"Hari ini kamu akan:"}
+if(cur==3)startGame();if(cur==4&&qi==0&&!qdone)startQuiz();if(cur==5)finish();
+window.scrollTo(0,0)}
+document.getElementById("next").onclick=function(){go(cur+1)};
+document.getElementById("back").onclick=function(){go(cur-1)};
+function show(n){var d=INFO[n];document.getElementById("info").innerHTML='<div style="display:flex;gap:14px;align-items:center">'+svg(n,90)+'<div><h3>'+N[n]+' <small>(bangun '+d[1]+')</small></h3>'+d[0]+'</div></div>'}
+
+/* Aktivitas kelompokkan */
+var gq=[],gi=0,gs=0;
+function startGame(){gq=sh(DATAR.concat(RUANG)).slice(0,6);gi=0;gs=0;gameStep()}
+function gameStep(){var g=document.getElementById("gm");
+if(gi>=gq.length){g.innerHTML='<div class="bob" style="font-size:3.5rem">🏅</div><h3>Selesai! Kamu benar '+gs+' dari '+gq.length+' kali pada percobaan pertama.</h3><p>Kamu sudah siap untuk kuis. Tekan <b>Ke Kuis</b> ya!</p><button class="bl" onclick="startGame()">Main lagi</button>';return}
+var n=gq[gi];g.innerHTML='<div class="floaters"><span class="bob">'+svg(n,130)+'</span></div><h3>'+N[n]+'</h3><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button onclick="gAns(\'datar\')">Bangun Datar</button><button class="bl" onclick="gAns(\'ruang\')">Bangun Ruang</button></div><div class="fb" id="gf"></div>';g.dataset.t=1}
+function gAns(k){var n=gq[gi],f=document.getElementById("gf"),ok=INFO[n][1]==k;
+if(ok){if(document.getElementById("gm").dataset.t==1)gs++;f.className="fb show g";f.innerHTML=pick(PUJI);confetti();setTimeout(function(){gi++;gameStep()},1100)}
+else{document.getElementById("gm").dataset.t=0;f.className="fb show w";f.innerHTML=pick(SEMANGAT)}}
+
+/* Kuis */
+var OR=[];
+function startQuiz(){qi=0;score=0;OR=Q.map(function(q){return q.t=="mc"?sh(q.o):null});showQ()}
+function showQ(){var q=Q[qi],a=document.getElementById("qa");
+document.getElementById("pb").style.width=(qi/Q.length*100)+"%";
+document.getElementById("qn").textContent="Soal "+(qi+1)+" dari "+Q.length+(q.t=="m"?" · Mencocokkan":" · Pilihan Ganda");
+var h='<h2>'+q.q+'</h2>';
+if(q.t=="mc"){h+='<div class="center">'+vis(q.v)+'</div><div class="opts">'+OR[qi].map(function(o){return '<button class="opt" data-k="'+o+'" onclick="mcAns(this)">'+lbl(o)+'</button>'}).join("")+'</div>';q.wrong=0}
+else{var L=q.p,R=sh(L.map(function(p){return p[1]}));q.sel=null;q.left=L.length;q.wrong=0;
+h+='<div class="mt"><div class="col">'+L.map(function(p,i){return '<button class="mi" data-k="'+p[1]+'" onclick="mSel(this)" aria-label="gambar '+(i+1)+'">'+vis2(p[0])+'</button>'}).join("")+'</div><div class="col">'+R.map(function(r){return '<button class="opt" data-k="'+r+'" onclick="mPick(this)" style="min-height:84px">'+lbl(r)+'</button>'}).join("")+'</div></div>'}
+h+='<div class="fb" id="fb" aria-live="polite"></div><div class="center" style="margin-top:12px"><button class="big bl" id="nq" style="display:none" onclick="nextQ()">'+(qi==Q.length-1?"Lihat Hasil":"Soal Berikutnya")+'</button></div>';
+a.innerHTML=h}
+function vis2(v){return N[v]?svg(v,70):'<span style="font-size:2.6rem">'+v+'</span>'}
+function fb(ok){var f=document.getElementById("fb");f.className="fb show "+(ok?"g":"w");f.innerHTML=ok?pick(PUJI):pick(SEMANGAT);if(ok)confetti()}
+function mcAns(b){var q=Q[qi];if(b.disabled)return;
+if(b.dataset.k==q.a){b.classList.add("ok");if(q.wrong==0)score++;document.querySelectorAll(".opt").forEach(function(x){x.disabled=true});fb(true);document.getElementById("nq").style.display="inline-block"}
+else{q.wrong++;b.classList.add("no");b.disabled=true;fb(false)}}
+function mSel(b){document.querySelectorAll(".mi").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel");Q[qi].sel=b}
+function mPick(b){var q=Q[qi];if(!q.sel){var f=document.getElementById("fb");f.className="fb show w";f.innerHTML="Ketuk gambarnya dulu, lalu pilih namanya ya! 👆";return}
+if(q.sel.dataset.k==b.dataset.k){q.sel.classList.remove("sel");q.sel.classList.add("done");b.classList.add("done");q.sel=null;q.left--;fb(true);
+if(q.left==0){if(q.wrong==0)score++;document.getElementById("nq").style.display="inline-block"}}
+else{q.wrong++;q.sel.classList.add("no");var s=q.sel;setTimeout(function(){s.classList.remove("no")},450);fb(false)}}
+function nextQ(){qi++;if(qi>=Q.length){qdone=true;go(5)}else{showQ();window.scrollTo(0,0)}}
+
+/* Akhir */
+function finish(){var n=document.getElementById("nm").value.trim(),st=score>=17?3:score>=11?2:1;
+var msg=score>=17?"Kamu hebat sekali! Kamu jago mengenal bentuk!":score>=11?"Bagus! Sedikit lagi kamu jadi juara bentuk!":"Terima kasih sudah berusaha! Yuk belajar lagi, kamu pasti bisa!";
+document.getElementById("end").innerHTML='<div class="bob" style="font-size:3.5rem">🏆</div><h1>'+(n?"Selamat, "+n+"!":"Selamat!")+'</h1><div class="stars">'+"⭐".repeat(st)+"☆".repeat(3-st)+'</div><h2>Nilaimu: '+score+' dari '+Q.length+'</h2><p>'+msg+'</p><div class="info" style="text-align:left"><h3>💭 Ayo Refleksi</h3><p style="margin:4px 0">Setelah belajar tadi, bagaimana perasaanmu?</p><div class="emo"><button onclick="rf(0)">😄 Aku paham banget</button><button onclick="rf(1)">🙂 Aku lumayan paham</button><button onclick="rf(2)">🤔 Aku mau belajar lagi</button></div><p id="rfm" aria-live="polite" style="font-weight:700;color:var(--pkd)"></p></div><p>Coba ceritakan: <b>benda apa di rumahmu yang berbentuk kubus, bola, atau tabung?</b></p><button class="big" onclick="again()">Main Lagi</button>';
+if(score>=11)confetti()}
+function rf(i){document.getElementById("rfm").textContent=["Hebat! Kamu bisa membantu temanmu belajar bentuk ya! 🌟","Bagus! Kalau diulang sekali lagi, kamu pasti makin jago! 💖","Tidak apa-apa. Belajar pelan-pelan itu keren! Ayo ulangi lagi bersama-sama! 💙"][i]}
+function again(){qdone=false;qi=0;score=0;Q.forEach(function(q){q.wrong=0});go(2)}
+build();go(0);
+</script>
+</body>
+</html>
